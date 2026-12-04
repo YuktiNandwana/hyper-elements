@@ -105,16 +105,16 @@ and each builder tool's default values are in `packages/react/src/builder/tool-d
 
 | What you're sending | What to do first |
 |---------------------|------------------|
-| A template | Open the PR. One template per PR. |
+| A template | Open the PR. |
 | A bug fix, a docs fix or another small change | Open the PR, and link the issue if there is one. |
 | A new element, prop, output or package, or a change to the API or to the builder design | Open an issue and agree on the shape with a maintainer before you write the code. Say why a custom element (`defineElement()`) or an `Html` block won't do. |
 
-Templates are the fast lane, since they don't change the library. Bigger changes need more thought, so expect more
-than one round of review.
+Templates are the fast lane, since they don't change the library. A PR for each template merges soonest: one that's
+ready doesn't wait on one that needs changes. Bigger changes need more thought, so expect more than one round of
+review.
 
 ### What Every PR Needs
 
-- **One change.** Put unrelated changes in separate PRs.
 - **A description:** what changed, why, and how you checked it. Add a screenshot for anything you can see.
 - **Tests.** A fix comes with a test that fails without it, and new behavior with tests of its own.
 - **Passing checks:** `pnpm build && pnpm test`.
@@ -193,8 +193,10 @@ fails CI. `AGENTS.md` explains the architecture behind them.
   component, prop types, validation and docs are made from its definition, so none is written by hand.
 - **Core writes the HTML,** in `packages/internal/core/src/writers/`. Don't add `@unlayer/exporters` back: CI fails
   if a bundle imports it.
-- **Published packages have no dependencies.** React and react-dom are peers. The PDF and image engines are optional
-  peers, each imported by one adapter file and only from its own entry (`/pdf`, `/image`).
+- **`@hyper-elements/react` and `@hyper-elements/lint` have no dependencies.** React and react-dom are Elements'
+  peers, and lint's only peer is Elements. The PDF and image engines are optional peers, each imported by one adapter
+  file and only from its own entry (`/pdf`, `/image`). The CLI, `@hyper-elements/email-clients` and
+  `@hyper-elements/migrate` have dependencies of their own.
 - **Packages use each other only as documented:**
   - `/builder` imports only its own files, the main entry's and React (`imports.test.ts`).
   - `@hyper-elements/email-clients` uses only core's public API: the plugin API and `render()`.
