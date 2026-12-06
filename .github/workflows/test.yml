@@ -182,13 +182,15 @@ jobs:
       # Section's rows and blocks on each device, around what shows there, with a Section's, a Row's and a plain Column's
       # phone padding and gap (17,341 bytes more, 539,456 measured); 540,600 bytes for a hidden plain Column of blocks in a
       # Column written as its blocks, each hidden there, and space where nothing shows split at its top and bottom (540,394
-      # measured); 543,000 bytes for the two together (542,764 measured).
+      # measured); 543,000 bytes for the two together (542,764 measured);
+      # 555,500 bytes for a Table's lines, cells across columns, border, width and ids as the builder's table's, written
+      # and read back (12,476 bytes more, 555,240 measured).
       - name: Check /builder bundle size
         run: |
           BUNDLE="packages/react/dist/builder.js"
           test -s "$BUNDLE" && test -s "packages/react/dist/builder.cjs" || { echo "::error::$BUNDLE wasn't built"; exit 1; }
           SIZE=$(wc -c < "$BUNDLE" | tr -d ' ')
-          MAX_SIZE=543000
+          MAX_SIZE=555500
           echo "Size: $SIZE bytes (budget: $MAX_SIZE bytes)"
           if [ "$SIZE" -gt "$MAX_SIZE" ]; then
             echo "::error::/builder bundle size $SIZE exceeds budget of $MAX_SIZE bytes"
