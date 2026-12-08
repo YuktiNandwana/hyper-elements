@@ -1002,4 +1002,28 @@ describe("email HTML", () => {
     expect(body).toContain('dir="ltr"');
     expect(body).toMatch(/<a href="" target="_top"/);
   });
+
+  it("rejects non-finite image dimensions and never emits height=\"Infinity\" or NaN", () => {
+    expect(() =>
+      render(email([
+        {
+          type: "Image",
+          props: { src: { src: "https://example.com/image.png", width: 1200, height: Infinity }, alt: "Test" },
+          style: { width: 300 },
+        },
+      ]))
+    ).toThrow();
+
+    const { body } = render(
+      email([
+        {
+          type: "Image",
+          props: { src: { src: "https://example.com/image.png", width: 1200, height: 600 }, alt: "Test" },
+          style: { width: 300 },
+        },
+      ])
+    );
+    expect(body).not.toContain("height=\"Infinity\"");
+    expect(body).not.toContain("NaN");
+  });
 });
