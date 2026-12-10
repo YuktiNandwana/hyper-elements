@@ -20,10 +20,7 @@ export const TEXT_ALIGN: Record<string, string | undefined> = { left: "left", ju
 
 export const sized = (node: ResolvedNode) => node.style.width !== undefined || node.style.maxWidth !== undefined;
 
-export const toNumber = (value: Json) => {
-  const n = typeof value === "number" ? value : Number.parseFloat(String(value));
-  return Number.isFinite(n) ? n : Number.NaN;
-};
+export const toNumber = (value: Json) => (typeof value === "number" ? value : Number.parseFloat(String(value)));
 
 /** A Row's child that takes its own size (`flex: "none"`), whatever its component's sizing. */
 const ownSize = (node: ResolvedNode) => node.style.flex === "none" || node.style.flex === 0;

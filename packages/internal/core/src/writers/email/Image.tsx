@@ -26,10 +26,7 @@ export const Image: Component = ({ node, style, mobile, parent, fill, inline }) 
       title={node.props.title as string | undefined}
       width={width}
       // Its height in proportion, for Word, when the file's size is known.
-      height={(() => {
-        const raw = height ?? (width !== undefined && fileWidth && fileHeight ? Math.round((fileHeight * width) / fileWidth) : undefined);
-        return typeof raw === "number" && Number.isFinite(raw) ? raw : undefined;
-      })()}
+      height={height ?? (width !== undefined && fileWidth && fileHeight ? Math.round((fileHeight * width) / fileWidth) : undefined)}
       border="0"
       style={[
         // Among text it's in the line.
